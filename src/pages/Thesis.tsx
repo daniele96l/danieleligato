@@ -33,11 +33,16 @@ const pipeline = [
 const Thesis = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+    const previousTitle = document.title;
+    document.title = 'Master\'s thesis | Daniele Ligato';
+    return () => {
+      document.title = previousTitle;
+    };
   }, []);
 
   return (
     <Layout>
-      <article className="relative z-10">
+      <article className="relative z-10 pb-16">
         <div className="border-b border-border">
           <div className="container mx-auto px-6 py-6 flex items-center justify-between gap-4">
             <Button variant="ghost" size="sm" asChild className="-ml-3">
