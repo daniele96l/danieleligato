@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const education = [
   {
@@ -13,6 +14,10 @@ const education = [
     degree: 'Master in Computer Science and Engineering for Machine Learning and AI',
     period: '09/2019 - 02/2022',
     location: 'Erasmus exchange in Warsaw 02/2021 - 07/2021',
+    thesis: {
+      label: 'Read thesis',
+      href: '/thesis',
+    },
   },
   {
     institution: 'University of Pavia',
@@ -24,7 +29,7 @@ const education = [
 
 export const Education = () => {
   return (
-    <section className="py-24 border-b border-border">
+    <section id="education" className="py-24 border-b border-border scroll-mt-8">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -52,6 +57,14 @@ export const Education = () => {
               <p className="text-sm text-muted-foreground">{edu.period}</p>
               {edu.location && (
                 <p className="text-sm text-muted-foreground italic mt-1">{edu.location}</p>
+              )}
+              {'thesis' in edu && edu.thesis && (
+                <Link
+                  to={edu.thesis.href}
+                  className="inline-flex items-center gap-1 mt-3 text-xs bg-foreground text-background px-3 py-1.5 rounded hover:bg-foreground/80 transition-colors"
+                >
+                  {edu.thesis.label} <span className="text-[10px]">↗</span>
+                </Link>
               )}
             </motion.div>
           ))}
